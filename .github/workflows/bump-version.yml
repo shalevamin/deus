@@ -8,12 +8,12 @@ on:
         required: true
         type: choice
         options:
-          - cua-agent
-          - cua-computer
-          - cua-computer-server
-          - cua-core
-          - cua-mcp-server
-          - cua-som
+          - deus-agent
+          - deus-computer
+          - deus-computer-server
+          - deus-core
+          - deus-mcp-server
+          - deus-som
           - pylume
       bump_type:
         description: "Version bump type"
@@ -38,22 +38,22 @@ jobs:
         id: package
         run: |
           case "${{ inputs.service }}" in
-            "cua-agent")
+            "deus-agent")
               echo "directory=libs/python/agent" >> $GITHUB_OUTPUT
               ;;
-            "cua-computer")
+            "deus-computer")
               echo "directory=libs/python/computer" >> $GITHUB_OUTPUT
               ;;
-            "cua-computer-server")
+            "deus-computer-server")
               echo "directory=libs/python/computer-server" >> $GITHUB_OUTPUT
               ;;
-            "cua-core")
+            "deus-core")
               echo "directory=libs/python/core" >> $GITHUB_OUTPUT
               ;;
-            "cua-mcp-server")
+            "deus-mcp-server")
               echo "directory=libs/python/mcp-server" >> $GITHUB_OUTPUT
               ;;
-            "cua-som")
+            "deus-som")
               echo "directory=libs/python/som" >> $GITHUB_OUTPUT
               ;;
             "pylume")
@@ -89,14 +89,14 @@ jobs:
           cd ${{ steps.package.outputs.directory }}
           bump2version ${{ inputs.bump_type }}
 
-      - name: Also bump cua-agent
-        if: ${{ inputs.service == 'cua-computer' }}
+      - name: Also bump deus-agent
+        if: ${{ inputs.service == 'deus-computer' }}
         run: |
           cd libs/python/agent
           bump2version ${{ inputs.bump_type }}
 
       - name: Capture bumped agent version
-        if: ${{ inputs.service == 'cua-agent' || inputs.service == 'cua-computer' }}
+        if: ${{ inputs.service == 'deus-agent' || inputs.service == 'deus-computer' }}
         id: agent_version
         run: |
           cd libs/python/agent
@@ -105,7 +105,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Capture bumped computer version
-        if: ${{ inputs.service == 'cua-computer' }}
+        if: ${{ inputs.service == 'deus-computer' }}
         id: computer_version
         run: |
           cd libs/python/computer
@@ -119,7 +119,7 @@ jobs:
 
   publish-computer:
     needs: bump-version
-    if: ${{ inputs.service == 'cua-computer' }}
+    if: ${{ inputs.service == 'deus-computer' }}
     uses: ./.github/workflows/pypi-publish-computer.yml
     with:
       version: ${{ needs.bump-version.outputs.computer_version }}
@@ -127,7 +127,7 @@ jobs:
 
   publish-agent:
     needs: [bump-version, publish-computer]
-    if: ${{ always() && (inputs.service == 'cua-agent' || inputs.service == 'cua-computer') && needs.bump-version.result == 'success' && (inputs.service == 'cua-agent' || needs.publish-computer.result == 'success') }}
+    if: ${{ always() && (inputs.service == 'deus-agent' || inputs.service == 'deus-computer') && needs.bump-version.result == 'success' && (inputs.service == 'deus-agent' || needs.publish-computer.result == 'success') }}
     uses: ./.github/workflows/pypi-publish-agent.yml
     with:
       version: ${{ needs.bump-version.outputs.agent_version }}

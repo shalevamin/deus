@@ -1,4 +1,4 @@
-name: Publish @trycua/core to npm
+name: Publish @trydeus/core to npm
 
 on:
   push:

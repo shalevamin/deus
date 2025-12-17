@@ -67,7 +67,7 @@ jobs:
       package_dir: "libs/python/computer-server"
       version: ${{ needs.prepare.outputs.version }}
       is_lume_package: false
-      base_package_name: "cua-computer-server"
+      base_package_name: "deus-computer-server"
     secrets:
       PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
 

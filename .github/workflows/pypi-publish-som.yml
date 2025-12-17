@@ -62,6 +62,6 @@ jobs:
       package_dir: "libs/python/som"
       version: ${{ needs.determine-version.outputs.version }}
       is_lume_package: false
-      base_package_name: "cua-som"
+      base_package_name: "deus-som"
     secrets:
       PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}

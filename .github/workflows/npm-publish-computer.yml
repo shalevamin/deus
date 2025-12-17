@@ -1,4 +1,4 @@
-name: Publish @trycua/computer to npm
+name: Publish @trydeus/computer to npm
 
 on:
   push:

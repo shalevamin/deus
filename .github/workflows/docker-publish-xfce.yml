@@ -1,4 +1,4 @@
-name: Build and Publish CUA XFCE Container
+name: Build and Publish DEUS XFCE Container
 
 on:
   push:
@@ -20,10 +20,10 @@ jobs:
   publish:
     uses: ./.github/workflows/docker-reusable-publish.yml
     with:
-      image_name: cua-xfce
+      image_name: deus-xfce
       context_dir: libs/xfce
       dockerfile_path: Dockerfile
       tag_prefix: docker-xfce-v
-      docker_hub_org: trycua
+      docker_hub_org: trydeus
     secrets:
       DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}

@@ -1,0 +1,7 @@
+openai
+Pillow
+mss
+pyautogui
+PyQt6
+python-dotenv
+pyobjc-framework-ApplicationServices

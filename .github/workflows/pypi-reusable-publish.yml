@@ -21,7 +21,7 @@ on:
         type: boolean
         default: false
       base_package_name:
-        description: "PyPI package name (e.g. cua-agent)"
+        description: "PyPI package name (e.g. deus-agent)"
         required: true
         type: string
       make_latest:
@@ -109,7 +109,7 @@ jobs:
 
           # Download the latest lume release directly
           echo "Downloading latest lume version..."
-          curl -sL "https://github.com/trycua/lume/releases/latest/download/lume.tar.gz" -o temp_lume/lume.tar.gz
+          curl -sL "https://github.com/trydeus/lume/releases/latest/download/lume.tar.gz" -o temp_lume/lume.tar.gz
 
           # Extract the tar file (ignore ownership and suppress warnings)
           cd temp_lume && tar --no-same-owner -xzf lume.tar.gz
@@ -181,74 +181,74 @@ jobs:
             echo "## Dependencies" >> release_notes.md
             echo "* lume binary: v${LUME_VERSION}" >> release_notes.md
           elif [ "${{ inputs.package_name }}" = "computer" ]; then
-            echo "## Computer control library for the Computer Universal Automation (CUA) project" >> release_notes.md
+            echo "## Computer control library for the Computer Universal Automation (DEUS) project" >> release_notes.md
             echo "" >> release_notes.md
             echo "## Dependencies" >> release_notes.md
             echo "* pylume: ${PYLUME_VERSION:-latest}" >> release_notes.md
           elif [ "${{ inputs.package_name }}" = "agent" ]; then
             echo "## Dependencies" >> release_notes.md
-            echo "* cua-computer: ${COMPUTER_VERSION:-latest}" >> release_notes.md
-            echo "* cua-som: ${SOM_VERSION:-latest}" >> release_notes.md
+            echo "* deus-computer: ${COMPUTER_VERSION:-latest}" >> release_notes.md
+            echo "* deus-som: ${SOM_VERSION:-latest}" >> release_notes.md
             echo "" >> release_notes.md
             echo "## Installation Options" >> release_notes.md
             echo "" >> release_notes.md
             echo "### Basic installation with Anthropic" >> release_notes.md
             echo '```bash' >> release_notes.md
-            echo "pip install cua-agent[anthropic]==${VERSION}" >> release_notes.md
+            echo "pip install deus-agent[anthropic]==${VERSION}" >> release_notes.md
             echo '```' >> release_notes.md
             echo "" >> release_notes.md
             echo "### With SOM (recommended)" >> release_notes.md
             echo '```bash' >> release_notes.md
-            echo "pip install cua-agent[som]==${VERSION}" >> release_notes.md
+            echo "pip install deus-agent[som]==${VERSION}" >> release_notes.md
             echo '```' >> release_notes.md
             echo "" >> release_notes.md
             echo "### All features" >> release_notes.md
             echo '```bash' >> release_notes.md
-            echo "pip install cua-agent[all]==${VERSION}" >> release_notes.md
+            echo "pip install deus-agent[all]==${VERSION}" >> release_notes.md
             echo '```' >> release_notes.md
           elif [ "${{ inputs.package_name }}" = "som" ]; then
             echo "## Computer Vision and OCR library for detecting and analyzing UI elements" >> release_notes.md
             echo "" >> release_notes.md
             echo "This package provides enhanced UI understanding capabilities through computer vision and OCR." >> release_notes.md
           elif [ "${{ inputs.package_name }}" = "computer-server" ]; then
-            echo "## Computer Server for the Computer Universal Automation (CUA) project" >> release_notes.md
+            echo "## Computer Server for the Computer Universal Automation (DEUS) project" >> release_notes.md
             echo "" >> release_notes.md
             echo "A FastAPI-based server implementation for computer control." >> release_notes.md
             echo "" >> release_notes.md
             echo "## Dependencies" >> release_notes.md
-            echo "* cua-computer: ${COMPUTER_VERSION:-latest}" >> release_notes.md
+            echo "* deus-computer: ${COMPUTER_VERSION:-latest}" >> release_notes.md
             echo "" >> release_notes.md
             echo "## Usage" >> release_notes.md
             echo '```bash' >> release_notes.md
             echo "# Run the server" >> release_notes.md
-            echo "cua-computer-server" >> release_notes.md
+            echo "deus-computer-server" >> release_notes.md
             echo '```' >> release_notes.md
           elif [ "${{ inputs.package_name }}" = "mcp-server" ]; then
-            echo "## MCP Server for the Computer-Use Agent (CUA)" >> release_notes.md
+            echo "## MCP Server for the Computer-Use Agent (DEUS)" >> release_notes.md
             echo "" >> release_notes.md
-            echo "This package provides MCP (Model Context Protocol) integration for CUA agents, allowing them to be used with Claude Desktop, Cursor, and other MCP clients." >> release_notes.md
+            echo "This package provides MCP (Model Context Protocol) integration for DEUS agents, allowing them to be used with Claude Desktop, Cursor, and other MCP clients." >> release_notes.md
             echo "" >> release_notes.md
             echo "## Dependencies" >> release_notes.md
-            echo "* cua-computer: ${COMPUTER_VERSION:-latest}" >> release_notes.md
-            echo "* cua-agent: ${AGENT_VERSION:-latest}" >> release_notes.md
+            echo "* deus-computer: ${COMPUTER_VERSION:-latest}" >> release_notes.md
+            echo "* deus-agent: ${AGENT_VERSION:-latest}" >> release_notes.md
             echo "" >> release_notes.md
             echo "## Usage" >> release_notes.md
             echo '```bash' >> release_notes.md
             echo "# Run the MCP server directly" >> release_notes.md
-            echo "cua-mcp-server" >> release_notes.md
+            echo "deus-mcp-server" >> release_notes.md
             echo '```' >> release_notes.md
             echo "" >> release_notes.md
             echo "## Claude Desktop Integration" >> release_notes.md
             echo "Add to your Claude Desktop configuration (~/.config/claude-desktop/claude_desktop_config.json or OS-specific location):" >> release_notes.md
             echo '```json' >> release_notes.md
             echo '"mcpServers": {' >> release_notes.md
-            echo '  "cua-agent": {' >> release_notes.md
-            echo '    "command": "cua-mcp-server",' >> release_notes.md
+            echo '  "deus-agent": {' >> release_notes.md
+            echo '    "command": "deus-mcp-server",' >> release_notes.md
             echo '    "args": [],' >> release_notes.md
             echo '    "env": {' >> release_notes.md
-            echo '      "CUA_AGENT_LOOP": "OMNI",' >> release_notes.md
-            echo '      "CUA_MODEL_PROVIDER": "ANTHROPIC",' >> release_notes.md
-            echo '      "CUA_MODEL_NAME": "claude-3-opus-20240229",' >> release_notes.md
+            echo '      "DEUS_AGENT_LOOP": "OMNI",' >> release_notes.md
+            echo '      "DEUS_MODEL_PROVIDER": "ANTHROPIC",' >> release_notes.md
+            echo '      "DEUS_MODEL_NAME": "claude-3-opus-20240229",' >> release_notes.md
             echo '      "ANTHROPIC_API_KEY": "your-api-key",' >> release_notes.md
             echo '      "PYTHONIOENCODING": "utf-8"' >> release_notes.md
             echo '    }' >> release_notes.md

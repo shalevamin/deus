@@ -1,4 +1,4 @@
-name: Build and Publish CUA Ubuntu Container
+name: Build and Publish DEUS Ubuntu Container
 
 on:
   push:
@@ -20,10 +20,10 @@ jobs:
   publish:
     uses: ./.github/workflows/docker-reusable-publish.yml
     with:
-      image_name: cua-ubuntu
+      image_name: deus-ubuntu
       context_dir: libs/kasm
       dockerfile_path: Dockerfile
       tag_prefix: docker-kasm-v
-      docker_hub_org: trycua
+      docker_hub_org: trydeus
     secrets:
       DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}

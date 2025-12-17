@@ -96,8 +96,8 @@ jobs:
                   return fallback
 
           # Get latest versions
-          print(get_package_version('cua-agent'))
-          print(get_package_version('cua-computer'))
+          print(get_package_version('deus-agent'))
+          print(get_package_version('deus-computer'))
           EOF
 
           # Execute the script to get the versions
@@ -105,8 +105,8 @@ jobs:
           LATEST_AGENT=${VERSIONS[0]}
           LATEST_COMPUTER=${VERSIONS[1]}
 
-          echo "Latest cua-agent version: $LATEST_AGENT"
-          echo "Latest cua-computer version: $LATEST_COMPUTER"
+          echo "Latest deus-agent version: $LATEST_AGENT"
+          echo "Latest deus-computer version: $LATEST_COMPUTER"
 
           # Output the versions for the next job
           echo "agent_version=$LATEST_AGENT" >> $GITHUB_OUTPUT
@@ -122,18 +122,18 @@ jobs:
           # Update dependencies in pyproject.toml
           if [[ "$OSTYPE" == "darwin"* ]]; then
             # macOS version of sed needs an empty string for -i
-            # Update cua-agent with all extras
-            sed -i '' "s/\"cua-agent\[all\]>=.*,<.*\"/\"cua-agent[all]>=$LATEST_AGENT,<$NEXT_AGENT_MAJOR.0.0\"/" pyproject.toml
-            sed -i '' "s/\"cua-computer>=.*,<.*\"/\"cua-computer>=$LATEST_COMPUTER,<$NEXT_COMPUTER_MAJOR.0.0\"/" pyproject.toml
+            # Update deus-agent with all extras
+            sed -i '' "s/\"deus-agent\[all\]>=.*,<.*\"/\"deus-agent[all]>=$LATEST_AGENT,<$NEXT_AGENT_MAJOR.0.0\"/" pyproject.toml
+            sed -i '' "s/\"deus-computer>=.*,<.*\"/\"deus-computer>=$LATEST_COMPUTER,<$NEXT_COMPUTER_MAJOR.0.0\"/" pyproject.toml
           else
             # Linux version
-            sed -i "s/\"cua-agent\[all\]>=.*,<.*\"/\"cua-agent[all]>=$LATEST_AGENT,<$NEXT_AGENT_MAJOR.0.0\"/" pyproject.toml
-            sed -i "s/\"cua-computer>=.*,<.*\"/\"cua-computer>=$LATEST_COMPUTER,<$NEXT_COMPUTER_MAJOR.0.0\"/" pyproject.toml
+            sed -i "s/\"deus-agent\[all\]>=.*,<.*\"/\"deus-agent[all]>=$LATEST_AGENT,<$NEXT_AGENT_MAJOR.0.0\"/" pyproject.toml
+            sed -i "s/\"deus-computer>=.*,<.*\"/\"deus-computer>=$LATEST_COMPUTER,<$NEXT_COMPUTER_MAJOR.0.0\"/" pyproject.toml
           fi
 
           # Display the updated dependencies
           echo "Updated dependencies in pyproject.toml:"
-          grep -E "cua-agent|cua-computer" pyproject.toml
+          grep -E "deus-agent|deus-computer" pyproject.toml
 
   publish:
     needs: prepare
@@ -143,7 +143,7 @@ jobs:
       package_dir: "libs/python/mcp-server"
       version: ${{ needs.prepare.outputs.version }}
       is_lume_package: false
-      base_package_name: "cua-mcp-server"
+      base_package_name: "deus-mcp-server"
     secrets:
       PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
 
